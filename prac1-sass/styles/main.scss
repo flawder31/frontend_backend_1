@@ -1,0 +1,84 @@
+@use 'sass:color';
+
+$primary-color: #2c3e50;
+$card-bg: #ffffff;
+$shadow-color: rgba(0, 0, 0, 0.12);
+$border-radius: 12px;
+$spacing: 1.5rem;
+$font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+@mixin card-style($bg: $card-bg, $shadow: $shadow-color) {
+  background: $bg;
+  border-radius: $border-radius;
+  box-shadow: 0 4px 20px $shadow;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  }
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: $font-family;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product-card {
+  @include card-style();          
+  width: 380px;
+  max-width: 100%;
+
+  .product-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+  }
+
+  .product-content {
+    padding: $spacing;
+
+    h2.product-title {
+      margin: 0 0 0.8rem;
+      font-size: 1.5rem;
+      color: $primary-color;
+      line-height: 1.3;
+    }
+
+    p.product-description {
+      margin: 0 0 1rem;
+      color: #555;
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #e74c3c;
+      margin-bottom: 1rem;
+    }
+
+    .buy-button {
+      display: inline-block;
+      background: $primary-color;
+      color: white;
+      padding: 0.9rem 1.8rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.2s;
+
+      &:hover {
+        background: color.adjust($primary-color, $lightness: -10%);
+      }
+    }
+  }
+}
